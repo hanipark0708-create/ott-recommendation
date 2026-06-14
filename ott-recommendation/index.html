@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMatch - 내 취향 저격 OTT 추천 & 후기 포인트</title>
+  <meta name="description" content="나만의 OTT 장르와 분위기를 분석하여 인생 작품을 매칭해 드립니다. 감상하고 후기를 남기면 리얼타임 포인트까지!">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 상단 네비게이션 헤더 -->
+  <header class="main-header">
+    <div class="logo-area" onclick="location.reload()">
+      <span class="logo-icon">🍿</span>
+      <h1 class="logo-text">CineMatch</h1>
+    </div>
+    <div class="user-status-area">
+      <div class="points-badge" id="points-status">
+        <span>🪙</span> 누적 포인트: <strong id="user-points">0</strong> P
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 애플리케이션 화면 -->
+  <main class="app-container">
+
+    <!-- 1단계: 장르 선택 화면 -->
+    <section id="step-genre" class="step-section active">
+      <div class="step-title-area">
+        <span class="step-subtitle">Step 01</span>
+        <h2 class="step-title">지금 어떤 장르가 끌리시나요?</h2>
+      </div>
+      
+      <div class="genre-grid">
+        <div class="genre-card" data-genre="action_thriller">
+          <div class="genre-card-glow"></div>
+          <div class="genre-card-icon">💥</div>
+          <h3 class="genre-card-title">액션 & 스릴러</h3>
+          <p class="genre-card-desc">아드레날린 폭발하는 박진감과 긴장감</p>
+        </div>
+
+        <div class="genre-card" data-genre="romance">
+          <div class="genre-card-glow"></div>
+          <div class="genre-card-icon">💖</div>
+          <h3 class="genre-card-title">로맨스</h3>
+          <p class="genre-card-desc">달콤하고 아련한 설렘 가득한 사랑 이야기</p>
+        </div>
+
+        <div class="genre-card" data-genre="comedy">
+          <div class="genre-card-glow"></div>
+          <div class="genre-card-icon">🤪</div>
+          <h3 class="genre-card-title">코미디</h3>
+          <p class="genre-card-desc">아무 생각 없이 실컷 웃고 싶을 때</p>
+        </div>
+
+        <div class="genre-card" data-genre="sf_fantasy">
+          <div class="genre-card-glow"></div>
+          <div class="genre-card-icon">🛸</div>
+          <h3 class="genre-card-title">SF & 판타지</h3>
+          <p class="genre-card-desc">시공간을 초월하는 압도적 세계관</p>
+        </div>
+
+        <div class="genre-card" data-genre="drama">
+          <div class="genre-card-glow"></div>
+          <div class="genre-card-icon">🎞️</div>
+          <h3 class="genre-card-title">드라마</h3>
+          <p class="genre-card-desc">인생의 깊은 여운과 서사를 담은 명작</p>
+        </div>
+
+        <div class="genre-card" data-genre="documentary">
+          <div class="genre-card-glow"></div>
+          <div class="genre-card-icon">🐧</div>
+          <h3 class="genre-card-title">다큐멘터리</h3>
+          <p class="genre-card-desc">진실한 기록이 주는 깊은 감동과 사실성</p>
+        </div>
+      </div>
+
+      <div class="button-container">
+        <button id="btn-go-to-mood" class="btn-primary" disabled>
+          분위기 세부 선택하기 ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- 2단계: 분위기 세부 선택 화면 -->
+    <section id="step-mood" class="step-section">
+      <div class="step-title-area">
+        <span class="step-subtitle">Step 02</span>
+        <h2 class="step-title">어떤 분위기를 더 느끼고 싶으세요?</h2>
+      </div>
+
+      <div class="mood-chips-wrapper" id="mood-chips-container">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+
+      <div class="button-container">
+        <button id="btn-back-to-genre" class="btn-secondary">이전 단계</button>
+        <button id="btn-go-to-loading" class="btn-primary" disabled>
+          취향 맞춤 콘텐츠 찾기 ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- 3단계: 분석 로딩 화면 -->
+    <section id="step-loading" class="step-section">
+      <div class="loading-wrapper">
+        <div class="film-icon-container">🎞️</div>
+        <h3 class="genre-card-title" style="margin-bottom: 0.5rem;">CineMatch가 당신의 취향을 분석하고 있습니다...</h3>
+        <p class="genre-card-desc">선택하신 장르와 분위기를 바탕으로 인생작을 매칭하는 중</p>
+        
+        <div class="loading-bar">
+          <div class="loading-bar-inner"></div>
+        </div>
+        
+        <p class="loading-text">최적의 OTT 맞춤 추천 리스트 로딩 중...</p>
+      </div>
+    </section>
+
+    <!-- 4단계: 결과 리스트 제공 화면 -->
+    <section id="step-result" class="step-section">
+      <div class="step-title-area" style="margin-bottom: 1.5rem;">
+        <span class="step-subtitle">Recommendation</span>
+        <h2 class="step-title">당신을 위한 맞춤 추천 명작</h2>
+      </div>
+
+      <div class="result-header-panel">
+        <div class="result-count">
+          취향 저격 작품 리스트 <strong>CineMatch Pick</strong>
+        </div>
+        
+        <div class="sort-container">
+          <label for="sort-select">정렬 기준</label>
+          <select id="sort-select" class="custom-select">
+            <option value="match" selected>일치율 높은 순</option>
+            <option value="rating">평점 높은 순</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 추천 작품 카드 그리드 -->
+      <div class="recommendations-grid" id="recommendations-grid">
+        <!-- JS로 추천 목록 추가 -->
+      </div>
+
+      <div class="button-container">
+        <button id="btn-reset-recommend" class="btn-secondary">
+          🔄 취향 재설정 및 다시 추천받기
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 상세 정보 모달 (기본 정보 / 후기 / 모의 플레이어) -->
+  <div id="detail-modal" class="detail-modal">
+    <div class="detail-modal-overlay"></div>
+    <div class="detail-modal-content">
+      <button class="close-detail-modal" aria-label="닫기">&times;</button>
+      
+      <!-- 상단 포스터 아우라 영역 -->
+      <div class="detail-modal-header-bg">
+        <div class="detail-header-info">
+          <div class="detail-badge-group">
+            <span class="match-badge" id="detail-match-rate">0% 일치</span>
+            <span class="star-rating" id="detail-rating">★ 0.0</span>
+          </div>
+          <h3 class="detail-title" id="detail-title">작품 제목</h3>
+        </div>
+      </div>
+
+      <!-- 탭 바 -->
+      <div class="detail-tabs-bar">
+        <button class="tab-btn active" data-tab="info">기본 정보</button>
+        <button class="tab-btn" data-tab="reviews">시청 후기</button>
+      </div>
+
+      <!-- 모달 스크롤 영역 -->
+      <div class="detail-modal-body">
+        
+        <!-- 탭 1: 기본 정보 탭 -->
+        <div id="tab-info" class="tab-content-panel active">
+          <div class="info-grid">
+            <div class="info-summary-section">
+              <h4>줄거리 요약</h4>
+              <p class="info-summary-text" id="detail-summary">줄거리 들어가는 자리</p>
+              
+              <div class="famous-quote-box">
+                <h5>🏆 오늘의 명대사 / 명장면</h5>
+                <p class="famous-quote-text" id="detail-famous-line">“명대사”</p>
+              </div>
+            </div>
+            
+            <div class="info-meta-section">
+              <h4>제작진 정보</h4>
+              <div class="meta-item">
+                <span class="meta-label">감독</span>
+                <span class="meta-val" id="detail-director">감독명</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">작가</span>
+                <span class="meta-val" id="detail-writer">작가명</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">명장면 설명</span>
+                <span class="meta-val" id="detail-famous-scene" style="font-size: 0.85rem; font-weight: normal; color: var(--color-text-muted);">장면 정보</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 모의 비디오 플레이어 및 감상 영역 -->
+          <div class="simulation-watch-area">
+            <h4 class="sim-watch-title">🎬 콘텐츠 체험 감상관</h4>
+            <p class="info-summary-text" style="margin-bottom: 1rem; font-size: 0.85rem;">
+              아래 버튼을 눌러 작품을 <strong>7초 이상 감상</strong>하시면 감상 완료와 함께 <strong>포인트 적립 후기 작성 혜택</strong>이 주어집니다.
+            </p>
+            
+            <!-- 감상하기 시작 버튼 -->
+            <button id="btn-start-watch" class="btn-primary" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #2ecc71, #27ae60); box-shadow: 0 5px 15px rgba(46, 204, 113, 0.2);">
+              ▶ 플레이어로 콘텐츠 7초 감상하기
+            </button>
+
+            <!-- 모의 플레이어 화면 -->
+            <div id="player-container" class="player-container">
+              <div class="player-visual">
+                <span class="player-bar"></span>
+                <span class="player-bar"></span>
+                <span class="player-bar"></span>
+                <span class="player-bar"></span>
+                <span class="player-bar"></span>
+              </div>
+              <div class="player-text">🎥 콘텐츠 가상 스트리밍 중...</div>
+              <div class="player-progress-bar">
+                <div class="player-progress-bar-inner"></div>
+              </div>
+              <div class="player-timer" id="player-timer-text">감상 완료까지 0/7초</div>
+            </div>
+
+            <!-- 감상 완료 후 활성화되는 후기 작성하기 버튼 -->
+            <button id="btn-open-review-form" class="btn-primary" style="display: none; width: 100%; justify-content: center; margin-top: 1rem;">
+              ✍️ 감상 완료! 500P 적립 후기 작성하기
+            </button>
+          </div>
+        </div>
+
+        <!-- 탭 2: 후기 탭 -->
+        <div id="tab-reviews" class="tab-content-panel">
+          <div class="reviews-section">
+            <div class="reviews-action-bar">
+              <h4 style="border-left: 3px solid var(--color-primary); padding-left: 0.6rem;">시청자 평점 및 한 줄 평</h4>
+            </div>
+            
+            <div class="reviews-list" id="reviews-list-container">
+              <!-- JS로 동적 추가 -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 후기 작성 모달 -->
+  <div id="review-modal" class="review-modal">
+    <div class="review-modal-overlay"></div>
+    <div class="review-modal-content">
+      <button class="close-review-modal" aria-label="닫기">&times;</button>
+      <h3 class="review-modal-title">후기 작성 & 포인트 적립</h3>
+      
+      <form id="review-form">
+        <!-- 별점 입력 -->
+        <div class="form-group">
+          <label>평가 별점</label>
+          <div class="star-rating-input">
+            <span data-value="1" class="active">★</span>
+            <span data-value="2" class="active">★</span>
+            <span data-value="3" class="active">★</span>
+            <span data-value="4" class="active">★</span>
+            <span data-value="5" class="active">★</span>
+          </div>
+          <input type="hidden" id="review-rating-value" value="5">
+        </div>
+
+        <!-- 한 줄 평 입력 -->
+        <div class="form-group">
+          <label for="review-text-input">시청 후기 (최소 5자 이상)</label>
+          <textarea id="review-text-input" class="textarea-custom" placeholder="작품에 대한 솔직하고 소소한 감상평을 한 줄로 자유롭게 남겨주세요." required></textarea>
+        </div>
+
+        <!-- 버튼 -->
+        <div class="form-buttons">
+          <button type="button" id="btn-cancel-review" class="btn-secondary" style="padding: 0.7rem 1.5rem; font-size: 0.95rem;">취소</button>
+          <button type="submit" class="btn-primary" style="padding: 0.7rem 2rem; font-size: 0.95rem; background: linear-gradient(135deg, var(--color-primary), var(--color-accent));">
+            후기 등록하고 500P 받기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
